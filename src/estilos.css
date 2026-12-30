@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@custom-variant dia (&:where([data-escena='dia'], [data-escena='dia'] *));
+
+:root {
+  --cielo: #04070f;
+  --sobre-cielo: #e9e6dc;
+  --fondo: #04070f;
+  --superficie: #0e1626;
+  --linea: #2c3852;
+  --tinta: #e9e6dc;
+  --tenue: #9aa5bb;
+  --metal: #cdab68;
+  --sobre-metal: #14100a;
+  --alerta: #f0a08c;
+  color-scheme: dark;
+}
+:root[data-escena='dia'] {
+  --cielo: #41719b;
+  --sobre-cielo: #ffffff;
+  --fondo: #e2ecf3;
+  --superficie: #ffffff;
+  --linea: #afc4d5;
+  --tinta: #12202c;
+  --tenue: #45586a;
+  --metal: #7d5e1c;
+  --sobre-metal: #ffffff;
+  --alerta: #9c2f1b;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-cielo: var(--cielo);
+  --color-sobre-cielo: var(--sobre-cielo);
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-linea: var(--linea);
+  --color-tinta: var(--tinta);
+  --color-tenue: var(--tenue);
+  --color-metal: var(--metal);
+  --color-sobre-metal: var(--sobre-metal);
+  --color-alerta: var(--alerta);
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-titulo: 'Tenor Sans', 'Hanken Grotesk Variable', sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+    color: var(--tinta);
+  }
+  button {
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--metal);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 400;
+  }
+}
+
+/* Barra de clóset: de aquí "cuelgan" las prendas de cada sección. */
+@utility barra-closet {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--tenue) 75%, white),
+    color-mix(in srgb, var(--tenue) 45%, var(--fondo))
+  );
+}
+
+@utility cielo-inicio {
+  background: radial-gradient(ellipse 60% 48% at 50% 46%, #1a2234 0%, #0a101d 55%, #04070f 100%);
+  @variant dia {
+    background: linear-gradient(to bottom, #41719b 0%, #8db4d0 45%, #e2ecf3 100%);
+  }
+}
